@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>AI 命理网页应用｜梅花易数 MVP</title>
+    <meta
+      name="description"
+      content="面向年轻人的 AI 命理网页应用 MVP，仅提供梅花易数追问、解读与结果答疑。"
+    />
+
+    <!-- 样式按变量、基础、组件、动效顺序加载，便于后续维护。 -->
+    <link rel="stylesheet" href="/styles/variables.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/components.css" />
+    <link rel="stylesheet" href="/styles/animations.css" />
+  </head>
+  <body>
+    <!-- 单页应用挂载点，所有页面都由前端模块统一渲染。 -->
+    <div id="app"></div>
+
+    <!-- 使用原生 ES Module，避免额外打包依赖。 -->
+    <script type="module" src="/scripts/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,282 @@
+/**
+ * 文件名称：public/styles/base.css
+ * 文件作用：提供页面基础布局、排版和整体氛围背景。
+ * ============================================
+ * 目录结构
+ * ============================================
+ * 1. 重置与基础
+ * 2. 页面布局
+ * 3. 导航栏
+ * 4. 内容区域
+ * 5. 响应式断点
+ * ============================================
+ */
+
+/* ============================================
+   1. 重置与基础
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--color-ink-900);
+  /* 古典中国风渐变背景 */
+  background:
+    radial-gradient(circle at 15% 10%, rgba(181, 138, 59, 0.15), transparent 25%),
+    radial-gradient(circle at 85% 15%, rgba(159, 83, 51, 0.12), transparent 22%),
+    radial-gradient(circle at 50% 90%, rgba(181, 138, 59, 0.08), transparent 30%),
+    linear-gradient(180deg, var(--color-paper-light) 0%, var(--color-paper) 50%, var(--color-paper-deep) 100%);
+  line-height: 1.65;
+}
+
+/* 宣纸纹理效果 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(135deg, rgba(181, 138, 59, 0.06) 0, transparent 12%, transparent 88%, rgba(159, 83, 51, 0.04) 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 43px,
+      rgba(111, 95, 82, 0.018) 43px,
+      rgba(111, 95, 82, 0.018) 44px
+    );
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================
+   2. 页面布局
+   ============================================ */
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+.site-shell {
+  min-height: 100vh;
+  padding: var(--space-lg);
+}
+
+.page-container {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+}
+
+/* ============================================
+   3. 导航栏
+   ============================================ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  /* 左侧金色装饰线 */
+  border-left: 3px solid var(--color-gold);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.brand-seal {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  color: var(--color-paper);
+  background:
+    linear-gradient(145deg, var(--color-accent), var(--color-accent-deep));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 239, 0.25),
+    var(--shadow-card);
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-900);
+}
+
+.brand-subtitle {
+  margin: 0;
+  color: var(--color-ink-500);
+  font-size: 0.88rem;
+}
+
+.topbar-note {
+  color: var(--color-ink-500);
+  font-size: 0.88rem;
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* 合规提示横幅 */
+.compliance-banner {
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid rgba(164, 90, 42, 0.18);
+  border-radius: var(--radius-md);
+  color: var(--color-warning);
+  background: rgba(255, 245, 235, 0.92);
+  box-shadow: var(--shadow-inset);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   4. 内容区域
+   ============================================ */
+
+.page-main {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* 可滚动面板 */
+.panel-scroll {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-line);
+  background:
+    linear-gradient(180deg, var(--color-glass) 0%, rgba(248, 240, 224, 0.88) 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+/* 左侧金色装饰条 */
+.panel-scroll::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--color-gold), var(--color-accent));
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+}
+
+.panel-content {
+  padding: clamp(20px, 3vw, 36px);
+}
+
+/* 网格布局 */
+.hero-grid,
+.content-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* 页脚说明 */
+.footer-note {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: rgba(255, 250, 242, 0.75);
+  color: var(--color-ink-500);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* 标题样式 */
+.section-title {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-title);
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  color: var(--color-ink-900);
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--color-ink-500);
+  font-size: 0.95rem;
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+/* ============================================
+   5. 响应式断点
+   ============================================ */
+
+.desktop-only {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .site-shell {
+    padding: var(--space-xl) var(--space-2xl);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: stretch;
+  }
+
+  .content-grid.two-columns {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .desktop-only {
+    display: inline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .topbar {
+    padding: var(--space-sm) var(--space-xl);
+  }
+
+  .topbar-note {
+    font-size: 0.92rem;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "D:/nodejs/node.exe D:/codexproject/.claude/statusline-context.cjs"
+  }
+}

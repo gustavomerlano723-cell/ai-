@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const os=require\\('os'\\);process.stdout.write\\(os.tmpdir\\(\\)\\)\")",
+      "Bash(cat \"$\\(node -e \"const os=require\\('os'\\);process.stdout.write\\(os.tmpdir\\(\\)\\)\"\\)/claude-status-debug.json\")",
+      "Bash(node D:/codexproject/.claude/statusline-context.cjs)",
+      "Bash(echo \"\\(exit: $?\\)\")",
+      "Read(//tmp/**)",
+      "Read(//d/tmp/**)",
+      "Bash(D:/nodejs/node.exe D:/codexproject/.claude/statusline-context.cjs)",
+      "Bash(D:/nodejs/node.exe -e \"const c=[];process.stdin.on\\('data',d=>c.push\\(d\\)\\);process.stdin.on\\('end',\\(\\)=>{const d=JSON.parse\\(Buffer.concat\\(c\\)\\);process.stdout.write\\('CTX '+Math.round\\(d.context_window_used_pct\\)+'%'\\)}\\)\")"
+    ]
+  }
+}

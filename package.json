@@ -1,0 +1,10 @@
+{
+  "name": "ai-fortune-web-mvp",
+  "version": "1.0.0",
+  "description": "面向年轻人的 AI 命理网页应用 MVP，仅实现梅花易数模块。",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}

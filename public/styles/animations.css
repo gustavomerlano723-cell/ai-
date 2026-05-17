@@ -1,0 +1,261 @@
+/**
+ * 文件名称：public/styles/animations.css
+ * 文件作用：提供页面轻动画、加载态、卷轴过渡等视觉反馈。
+ * ============================================
+ * 目录结构
+ * ============================================
+ * 1. 关键帧动画
+ * 2. 页面过渡动画
+ * 3. 加载动画
+ * 4. 交互反馈
+ * ============================================
+ */
+
+/* ============================================
+   1. 关键帧动画
+   ============================================ */
+
+/* 淡入上升动画 - 用于页面元素进入 */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 八卦旋转动画 - 用于加载指示器 */
+@keyframes baguaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 云雾飘动动画 - 用于装饰元素 */
+@keyframes cloudFloat {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateX(16px);
+    opacity: 1;
+  }
+}
+
+/* 墨色光晕动画 - 用于高亮效果 */
+@keyframes inkGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(181, 138, 59, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(181, 138, 59, 0.25);
+  }
+}
+
+/* 脉冲呼吸动画 - 用于通知提示 */
+@keyframes pulseBreath {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+}
+
+/* ============================================
+   2. 页面过渡动画
+   ============================================ */
+
+/* 页面进入动画 */
+.page-enter {
+  animation: fadeRise 400ms ease;
+  animation-fill-mode: both;
+}
+
+/* 交错进入动画 - 用于列表项 */
+.stagger-enter {
+  animation: fadeRise 380ms ease;
+  animation-fill-mode: both;
+}
+
+/* ============================================
+   3. 加载动画
+   ============================================ */
+
+/* 加载页面容器 */
+.loading-screen {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-lg);
+  text-align: center;
+  padding: clamp(28px, 8vw, 56px);
+}
+
+/* 八卦加载器 */
+.bagua-loader {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  animation: baguaSpin 10s linear infinite;
+}
+
+/* 八卦外圈 */
+.bagua-loader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(159, 83, 51, 0.2);
+  background:
+    conic-gradient(
+      from 0deg,
+      rgba(159, 83, 51, 0.9) 0 12.5%,
+      rgba(255, 248, 239, 0.88) 12.5% 25%,
+      rgba(159, 83, 51, 0.9) 25% 37.5%,
+      rgba(255, 248, 239, 0.88) 37.5% 50%,
+      rgba(159, 83, 51, 0.9) 50% 62.5%,
+      rgba(255, 248, 239, 0.88) 62.5% 75%,
+      rgba(159, 83, 51, 0.9) 75% 87.5%,
+      rgba(255, 248, 239, 0.88) 87.5% 100%
+    );
+}
+
+/* 八卦内芯 */
+.bagua-loader::after {
+  content: '';
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, rgba(255, 251, 244, 0.98), rgba(239, 226, 203, 0.98));
+  box-shadow: inset 0 2px 8px rgba(70, 44, 24, 0.08);
+}
+
+/* 加载器核心文字 */
+.loader-core {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  color: var(--color-accent);
+  letter-spacing: 0.1em;
+}
+
+/* 云朵装饰行 */
+.cloud-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.cloud-shape {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-accent-soft));
+  animation: cloudFloat 3s ease-in-out infinite;
+}
+
+.cloud-shape.cloud-delay {
+  animation-delay: -1.5s;
+  opacity: 0.6;
+}
+
+/* ============================================
+   4. 交互反馈
+   ============================================ */
+
+/* 按钮点击反馈 */
+.button:active {
+  animation: pulseBreath 150ms ease;
+}
+
+/* 卡片悬停光晕 */
+.module-card:hover::after {
+  animation: inkGlow 2s ease-in-out infinite;
+}
+
+/* 进度条填充动画 */
+.progress-fill {
+  transition: width 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 输入框聚焦动画 */
+.field-control:focus {
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* 选择卡片悬停效果 */
+.choice-card {
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+/* 标签悬停效果 */
+.module-tag {
+  transition: all 180ms ease;
+}
+
+.loader-core {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  color: var(--color-accent);
+  letter-spacing: 0.16em;
+}
+
+.cloud-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.cloud-shape {
+  width: 88px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 248, 239, 0.78);
+  position: relative;
+  animation: cloudFloat 2.8s ease-in-out infinite;
+}
+
+.cloud-shape::before,
+.cloud-shape::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud-shape::before {
+  width: 34px;
+  height: 34px;
+  left: 12px;
+  top: -16px;
+}
+
+.cloud-shape::after {
+  width: 28px;
+  height: 28px;
+  right: 16px;
+  top: -10px;
+}
+
+.cloud-delay {
+  animation-delay: 0.35s;
+}

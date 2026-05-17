@@ -1,0 +1,90 @@
+/**
+ * 文件名称：public/styles/variables.css
+ * 文件作用：集中定义颜色、阴影、圆角、间距等设计变量。
+ */
+
+:root {
+  /* ============================================
+     颜色系统 - 古典中国风配色
+     ============================================ */
+  /* 墨色系 - 主文字与深色元素 */
+  --color-ink-900: #1f1b18;
+  --color-ink-700: #3f342b;
+  --color-ink-500: #6f5f52;
+  --color-ink-300: #a29385;
+
+  /* 宣纸色系 - 背景与卡片 */
+  --color-paper: #f7f1e5;
+  --color-paper-deep: #efe2cb;
+  --color-paper-light: #fdfaf4;
+
+  /* 赭石色系 - 主强调色 */
+  --color-accent: #9f5333;
+  --color-accent-soft: #c07f57;
+  --color-accent-deep: #7a3d22;
+
+  /* 金色系 - 点缀与高亮 */
+  --color-gold: #b58a3b;
+  --color-gold-light: #d4aa5c;
+
+  /* 功能色 */
+  --color-success: #587750;
+  --color-warning: #a45a2a;
+  --color-info: #5a7a8a;
+
+  /* 界面辅助色 */
+  --color-line: rgba(70, 44, 24, 0.12);
+  --color-line-strong: rgba(70, 44, 24, 0.22);
+  --color-overlay: rgba(21, 16, 12, 0.52);
+  --color-shadow: rgba(76, 48, 28, 0.12);
+
+  /* 玻璃态效果 */
+  --color-glass: rgba(255, 250, 242, 0.82);
+  --color-glass-deep: rgba(255, 250, 242, 0.92);
+
+  /* ============================================
+     阴影系统
+     ============================================ */
+  --shadow-soft: 0 18px 42px rgba(76, 48, 28, 0.12);
+  --shadow-card: 0 10px 24px rgba(81, 53, 34, 0.08);
+  --shadow-hover: 0 14px 32px rgba(76, 48, 28, 0.18);
+  --shadow-button: 0 12px 26px rgba(111, 48, 23, 0.22);
+  --shadow-inset: inset 0 2px 4px rgba(70, 44, 24, 0.08);
+
+  /* ============================================
+     圆角系统
+     ============================================ */
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-full: 999px;
+
+  /* ============================================
+     间距系统
+     ============================================ */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 28px;
+  --space-2xl: 36px;
+  --space-3xl: 48px;
+
+  /* ============================================
+     字体系统
+     ============================================ */
+  --font-title: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  --font-body: 'HarmonyOS Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* ============================================
+     布局与动效
+     ============================================ */
+  --page-max-width: 1120px;
+  --transition-fast: 180ms ease;
+  --transition-medium: 320ms ease;
+  --transition-slow: 480ms ease;
+}
